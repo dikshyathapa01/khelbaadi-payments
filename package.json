@@ -1,0 +1,18 @@
+{
+  "name": "khelbaadi-online-payments",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Online payments, webhooks, refunds and settlement reconciliation for Khelbaadi Turfs (fictional), with the Kaudi Pay sandbox (fictional). Torodo Full Stack Development, Task 4.",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning server.js",
+    "demo": "node --disable-warning=ExperimentalWarning server.js --with-gateway --now=2026-12-17T10:00:00+05:30",
+    "gateway": "node gateway/run.js",
+    "test": "node --disable-warning=ExperimentalWarning --test \"test/*.test.js\"",
+    "scenarios": "node --disable-warning=ExperimentalWarning tools/scenarios.js",
+    "reconcile": "node --disable-warning=ExperimentalWarning tools/reconcile.js"
+  }
+}

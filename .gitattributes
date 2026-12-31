@@ -1,0 +1,4 @@
+# Keep LF line endings on every computer, so file fingerprints match on GitHub Actions.
+* text=auto eol=lf
+*.png binary
+*.pdf binary

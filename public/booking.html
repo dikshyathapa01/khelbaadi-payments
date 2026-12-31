@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Your booking - Khelbaadi Turfs (fictional)</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="top">
+    <p class="brand">Khelbaadi Turfs <span>(fictional)</span></p>
+    <p class="tag">See or cancel your booking.</p>
+  </header>
+
+  <main>
+    <form id="find-form" class="card" aria-labelledby="find-title">
+      <h1 id="find-title">Find your booking</h1>
+      <label>Booking reference <input id="ref" name="ref" required placeholder="KB-7QX2MD" autocomplete="off"></label>
+      <div class="actions"><button type="submit">Show booking</button></div>
+      <p id="find-error" class="error" role="alert"></p>
+    </form>
+
+    <section id="booking" class="card" hidden aria-live="polite">
+      <h2>Booking <span id="b-ref" class="ref"></span></h2>
+      <dl>
+        <dt>Slot</dt><dd id="b-slot"></dd>
+        <dt>Amount paid</dt><dd id="b-amount"></dd>
+        <dt>Status</dt><dd id="b-state"></dd>
+        <dt>Refund</dt><dd id="b-refund"></dd>
+      </dl>
+      <p id="b-rule" class="note">You can cancel up to 24 hours before the slot starts for a full refund.</p>
+      <form id="cancel-form" class="actions">
+        <label>Mobile number used for the booking <input id="phone" name="phone" inputmode="tel" autocomplete="tel" required></label>
+        <button id="cancel-btn" type="submit">Cancel this booking</button>
+      </form>
+      <p id="cancel-error" class="error" role="alert"></p>
+    </section>
+    <p><a href="/">Back to booking</a></p>
+  </main>
+  <script type="module" src="/booking.js"></script>
+</body>
+</html>

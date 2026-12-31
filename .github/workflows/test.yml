@@ -1,0 +1,27 @@
+name: tests
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Fingerprint the checker files (the reviewer compares these with the kit)
+        run: sha256sum gateway/server.js gateway/run.js tools/scenarios.js tools/reconcile.js
+      - name: Provided tests and your tests
+        run: npm test
+      - name: Payment scenarios (all 12 must pass)
+        run: npm run scenarios
+      - name: Reconcile the pilot settlement
+        run: npm run reconcile
+      - name: The committed output matches this run
+        run: |
+          git status --porcelain output/
+          test -z "$(git status --porcelain output/)"

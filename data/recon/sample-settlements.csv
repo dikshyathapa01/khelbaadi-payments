@@ -1,0 +1,17 @@
+settlement_id,settled_on,type,entity_id,payment_id,order_id,amount,fee,tax,net
+setl_Sh0bsmPVsDbToo,2026-12-03,payment,pay_gTo8r9zz9BbwY3,pay_gTo8r9zz9BbwY3,order_KmcOziQm7rXxZQ,800.00,16.00,2.88,781.12
+setl_YvcvYvxliO95J7,2026-12-04,payment,pay_IKCGlDOW3SKFOT,pay_IKCGlDOW3SKFOT,order_9f2VGIEiG089JU,744.00,14.88,2.67,726.45
+setl_lnS9qs0PSZj5MX,2026-12-05,payment,pay_BkCyDdp0H8BvmW,pay_BkCyDdp0H8BvmW,order_izMXpTOlN0uiro,"1,000.00",20.00,3.60,976.40
+setl_fRjgjXpfDXamAp,2026-12-06,refund,rfnd_Snn1gNgl9wlgE4,pay_BkCyDdp0H8BvmW,order_izMXpTOlN0uiro,"-1,000.00",0.00,0.00,"-1,000.00"
+setl_fRjgjXpfDXamAp,2026-12-06,payment,pay_NOxNpe2Ou704D5,pay_NOxNpe2Ou704D5,order_t6E4m8vz6EEzIp,800.00,16.00,2.88,781.12
+setl_fRjgjXpfDXamAp,2026-12-06,payment,pay_NOxNpe2Ou704D5,pay_NOxNpe2Ou704D5,order_t6E4m8vz6EEzIp,800.00,16.00,2.88,781.12
+setl_yU6PNFE3QFHZfK,2026-12-07,payment,pay_ypnZPXyGsdn5Ux,pay_ypnZPXyGsdn5Ux,order_LOEA9DzL2UFJ2G,"1,116.00",27.90,5.02,"1,083.08"
+setl_8krOVNtZGslbi5,2026-12-08,payment,pay_LD80ENCehna0Yk,pay_LD80ENCehna0Yk,order_mkPAeQmGc20XTw,"1,400.00",28.00,5.04,"1,366.96"
+setl_LOGOlwAtBwG0V9,2026-12-09,payment,pay_GOG9DkpMLnyI2B,pay_GOG9DkpMLnyI2B,order_qGr9DAtop6SPao,651.00,13.02,2.34,635.64
+setl_LOGOlwAtBwG0V9,2026-12-09,refund,rfnd_1oXOpIGSlydSyP,pay_GOG9DkpMLnyI2B,order_qGr9DAtop6SPao,-651.00,0.00,0.00,-651.00
+setl_KKnaaFoaCDHXgb,2026-12-10,payment,pay_B6uLHNnmhdXgwz,pay_B6uLHNnmhdXgwz,order_T3CGBP2wvzRPSS,700.00,14.00,2.52,683.48
+setl_KKnaaFoaCDHXgb,2026-12-10,payment,pay_XCBuEaQAvuNb17,pay_XCBuEaQAvuNb17,order_LH6pep8gGNNaBf,"1,600.00",32.00,5.76,"1,562.24"
+setl_8Z8HXX95yx15Zh,2026-12-12,refund,rfnd_1svNpvpe9PliE1,pay_gTo8r9zz9BbwY3,order_KmcOziQm7rXxZQ,-800.00,0.00,0.00,-800.00
+setl_8Z8HXX95yx15Zh,2026-12-12,payment,pay_SAXDP4D8wPu3Ol,pay_SAXDP4D8wPu3Ol,order_piYIwLnvPVU2n3,"1,502.00",30.04,5.41,"1,466.55"
+setl_JNmzA6Jl7U3zcT,2026-12-13,payment,pay_4AodQwKbDAe5D3,pay_4AodQwKbDAe5D3,order_mcizTlGOH1Jk47,"1,400.00",28.00,5.04,"1,366.96"
+setl_tg8tOD3hBDLfti,2026-12-14,payment,pay_hbdR4VO1BrMfBE,pay_hbdR4VO1BrMfBE,order_YgY22BOHFCBXfK,"1,400.00",28.00,5.04,"1,366.96"
