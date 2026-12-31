@@ -40,7 +40,24 @@ function describeSlot(slotId) {
 // 'Cancelled') and b-refund ('None', or the amount and whether it is started or done). Show the
 // cancel form only when booking.canCancel is true; otherwise explain why in b-rule. Then unhide #booking.
 function render(booking) {
-  els.bRule.textContent = 'TODO: show this booking';
+  els.bRef.textContent = booking.ref;
+  els.bSlot.textContent = describeSlot(booking.slotId);
+  els.bAmount.textContent = formatRupees(booking.amountPaise);
+  els.bState.textContent = booking.state === 'confirmed' ? 'Confirmed' : 'Cancelled';
+  els.bRefund.textContent = !booking.refund
+    ? 'None'
+    : `${formatRupees(booking.refund.amountPaise)} - ${booking.refund.status === 'processed' ? 'Refund done' : 'Refund started'}`;
+
+  if (booking.state === 'confirmed' && booking.canCancel) {
+    els.cancelForm.hidden = false;
+    els.bRule.textContent = 'You can cancel this booking for a full refund.';
+  } else if (booking.state === 'confirmed') {
+    els.cancelForm.hidden = true;
+    els.bRule.textContent = 'This booking can no longer be cancelled (it starts in less than 24 hours).';
+  } else {
+    els.cancelForm.hidden = true;
+    els.bRule.textContent = 'This booking is already cancelled.';
+  }
   els.booking.hidden = false;
 }
 
@@ -48,7 +65,17 @@ function render(booking) {
 // #find-error and hide #booking. Put ?ref=... in the address bar (history.replaceState) so the
 // page can be refreshed or shared.
 async function show(ref) {
-  els.findError.textContent = 'TODO: look up the booking';
+  els.findError.textContent = '';
+  els.booking.hidden = true;
+  try {
+    const booking = await api('GET', `/api/bookings/${encodeURIComponent(ref)}`);
+    history.replaceState(null, '', `?ref=${encodeURIComponent(ref)}`);
+    render(booking);
+  } catch (err) {
+    els.findError.textContent = err.code === 'NO_SUCH_BOOKING'
+      ? 'We could not find that booking reference.'
+      : err.message;
+  }
 }
 
 els.findForm.addEventListener('submit', (event) => {
@@ -61,7 +88,16 @@ els.findForm.addEventListener('submit', (event) => {
 // disable the button while the request runs.
 els.cancelForm.addEventListener('submit', (event) => {
   event.preventDefault();
-  els.cancelError.textContent = 'TODO: cancel the booking';
+  els.cancelError.textContent = '';
+  els.cancelBtn.disabled = true;
+  api('POST', `/api/bookings/${encodeURIComponent(els.bRef.textContent)}/cancel`, { phone: els.phone.value })
+    .then((result) => render(result.booking))
+    .catch((err) => {
+      els.cancelError.textContent = err.message;
+    })
+    .finally(() => {
+      els.cancelBtn.disabled = false;
+    });
 });
 
 const wanted = new URLSearchParams(location.search).get('ref');

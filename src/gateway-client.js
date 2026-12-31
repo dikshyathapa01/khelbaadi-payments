@@ -49,7 +49,14 @@ export function createKaudiClient({ baseUrl, keyId, keySecret, timeoutMs = 5000 
  * Use createHmac and timingSafeEqual from node:crypto (already imported above).
  */
 export function verifyWebhookSignature(rawBody, signature, webhookSecret) {
-  throw new Error('verifyWebhookSignature is not written yet');
+  try {
+    if (typeof signature !== 'string' || !/^[0-9a-f]+$/i.test(signature) || signature.length !== 64) return false;
+    const expected = createHmac('sha256', webhookSecret).update(rawBody).digest();
+    const supplied = Buffer.from(signature, 'hex');
+    return supplied.length === expected.length && timingSafeEqual(supplied, expected);
+  } catch {
+    return false;
+  }
 }
 
 /**
@@ -57,5 +64,13 @@ export function verifyWebhookSignature(rawBody, signature, webhookSecret) {
  * keyed with the key secret. Return true only if it matches. Never throw.
  */
 export function verifyReturnSignature(orderId, paymentId, signature, keySecret) {
-  throw new Error('verifyReturnSignature is not written yet');
+  try {
+    if (typeof orderId !== 'string' || typeof paymentId !== 'string' ||
+        typeof signature !== 'string' || !/^[0-9a-f]+$/i.test(signature) || signature.length !== 64) return false;
+    const expected = createHmac('sha256', keySecret).update(`${orderId}|${paymentId}`).digest();
+    const supplied = Buffer.from(signature, 'hex');
+    return supplied.length === expected.length && timingSafeEqual(supplied, expected);
+  } catch {
+    return false;
+  }
 }

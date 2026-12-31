@@ -1,0 +1,14 @@
+Khelbaadi payment scenarios - Kaudi Pay sandbox (fictional)
+S01 PASS  Pay, see the return page, then the webhook arrives
+S02 PASS  The webhook arrives before the customer comes back
+S03 PASS  The same webhook arrives three times, plus odd events
+S04 PASS  Forged and changed webhooks are refused
+S05 PASS  A forged return page books nothing
+S06 PASS  The status in the address bar is not trusted
+S07 PASS  The customer pays twice for one slot
+S08 PASS  Payment lands after the hold ended, slot still free
+S09 PASS  Payment lands after someone else booked the slot
+S10 PASS  The gateway is busy when the order is made
+S11 PASS  The gateway is slow and the first call times out
+S12 PASS  Cancelling: 24 hours or more ahead refunds once; later is refused
+SCORE 12/12
